@@ -1,0 +1,9 @@
+
+# udev rule: auto mode-switch AIC8800 dongles (1111:1111 fake CD-ROM mode)
+# on every plug-in, so Bluetooth/WiFi come up without running the script by hand.
+#
+# Install: sudo cp 99-aic8800-modeswitch.rules /etc/udev/rules.d/
+#          sudo cp aic8800-modeswitch.sh /usr/local/sbin/
+#          sudo chmod +x /usr/local/sbin/aic8800-modeswitch.sh
+#          sudo udevadm control --reload-rules
+ACTION=="add", SUBSYSTEM=="scsi_generic", ATTRS{idVendor}=="1111", ATTRS{idProduct}=="1111", RUN+="/usr/local/sbin/aic8800-modeswitch.sh"
